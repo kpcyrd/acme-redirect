@@ -148,7 +148,9 @@ pub fn run(config: Config, mut args: RenewArgs) -> Result<()> {
         }
     }
 
-    cleanup_certs(&persist, args.dry_run).context("Failed to cleanup old certs")?;
+    if !args.skip_cleanup {
+        cleanup_certs(&persist, args.dry_run).context("Failed to cleanup old certs")?;
+    }
 
     Ok(())
 }
